@@ -17,7 +17,7 @@ const connectors={motor:[
  ['PIR sensor','U10 · 3 pins','Connect the interior PIR sensor here. Carries its supply, ground and sensor output.',['U10'],'U10'],
  ['Upper limit switch','CN7-LIMIT-UP · 2 pins','Connect the upper limit switch here. It detects when the platform reaches its upper travel limit and inhibits further upward movement.',['CN7-LIMIT-UP'],'CN7-LIMIT-UP'],
  ['Lower limit switch','CN8-LIMIT-DOWN · 2 pins','Connect the lower limit switch here. It detects when the platform reaches its lower travel limit and inhibits further downward movement.',['CN8-LIMIT-DOWN'],'CN8-LIMIT-DOWN'],
- ['USB-C service','USBC1','Connect USB for service, programming and diagnostics. Not the motor power input.',['USBC1'],'USBC1']
+ ['USB-C service','USBC1','Connect USB for service, programming and diagnostics. Not the motor power input.',['USBC1'],'USBC1'],
  ['Operation & error indicator','LED1 · RGB status indicator','LED1 communicates the operating state of the lift system and alerts the user to detected errors or fault conditions. Status colors and patterns are defined by the firmware. It is independent of the equipment lighting system.',['LED1'],'LED1'],
  ],keypad:[['Keypad harness','U3 · Connector','Connect the keypad harness to U18 on the motor controller. Verify the physical pin order against the final harness and schematic.',['U3'],'U3']]};
 const listing=()=>connectors[board];
