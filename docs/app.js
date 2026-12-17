@@ -151,6 +151,16 @@ $$('[data-view]').forEach(e=>e.onclick=()=>view(e.dataset.view));$('#reset').onc
 $$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('active',x===b));$$('.page').forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.tab));schedule()});
 const wireRefs={power:'U3',keypad:'U18',tof:'U6',pir:'U10',motor:'CN1',upper:'CN7-LIMIT-UP',lower:'CN8-LIMIT-DOWN',usb:'USBC1'};
 async function locateWire(k){$('.tab[data-tab=explore]').click();if(board!=='motor'||!model)await loadBoard('motor');const idx=listing().findIndex(m=>m[4]===wireRefs[k]);if(idx>=0)select(idx)}
+window.locateSchematicComponent=async function(targetBoard,ref,title){
+ $('.tab[data-tab=explore]').click();
+ if(board!==targetBoard||!model)await loadBoard(targetBoard);
+ if(board!==targetBoard||!model)return;
+ if(board==='keypad'&&keypadMode!=='pcb')setKeypadMode('pcb');
+ const i=listing().findIndex(m=>m[4]===ref);
+ if(i>=0){select(i);return}
+ select(-1);chosenRef=ref;const hasRef=model.draws.some(g=>g.ref===ref);
+ $('#detail').innerHTML='<p class="eyebrow">SCHEMATIC COMPONENT</p><h3>'+ref+'</h3><p>'+title+'</p><p>'+(hasRef?'The component is highlighted on the PCB.':'The reference is not available in this CAD assembly.')+'</p>';schedule();
+};
 function showWire(k){let w=wires[k];$$('[data-wire]').forEach(e=>e.classList.toggle('active',e.dataset.wire===k));$('#wireDetail').innerHTML='<p class="eyebrow">SELECTED INTERFACE</p><h3>'+w[0]+'</h3><p>'+w[1]+'</p><dl><dt>BOARD REFERENCE</dt><dd>'+w[2]+'</dd><dt>SIGNALS (NOT PIN ORDER)</dt><dd>'+w[3]+'</dd><dt>FUNCTION</dt><dd>'+w[4]+'</dd></dl><button class="locate" id="locateWire">Locate '+wireRefs[k]+' on PCB</button>';$('#locateWire').onclick=()=>locateWire(k);if(window.renderPeripheral)window.renderPeripheral(k,$('#wireDetail'))}
 $$('[data-wire]').forEach(e=>e.onclick=()=>showWire(e.dataset.wire));showWire('motor');
 let pos=50,direction=0;function sim(){const blocked=$('#pet').checked||$('#motion').checked||$('#fault').checked;let status='IDLE · No movement requested',cl=false;if(blocked){status=$('#fault').checked?'BLOCKED · Motor overcurrent':'BLOCKED · Possible pet presence';cl=true}else if(direction===1&&pos>=100){status='STOPPED · Upper limit reached';cl=true}else if(direction===-1&&pos<=0){status='STOPPED · Lower limit reached';cl=true}else if(direction){pos=Math.min(100,Math.max(0,pos+direction*.6));status=direction===1?'MOVING UP · Hold button to continue':'MOVING DOWN · Hold button to continue'}$('#platform').style.bottom=12+pos*.76+'%';$('#position').textContent=Math.round(pos)+'%';$('#simStatus').textContent=status;$('#simStatus').classList.toggle('blocked',cl)}
